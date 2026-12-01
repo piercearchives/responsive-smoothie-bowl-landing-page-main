@@ -50,6 +50,20 @@ autoplay: {
 
 /*=============== CHANGE HEADER STYLES ===============*/
 
+const scrollHeader = () =>{
+   const header = document.getElementById('header')
+   // add the .scroll-header class if the bottom scroll of the viewport is greater than 50
+   this.scrollY >= 50 ? header.classList.add('scroll-header')
+                      : header.classList.remove('scroll-header')
+}
+window.addEventListener('scroll', scrollHeader)
 
 /*=============== GSAP ANIMATION ===============*/
+gsap.defaults({opacity: 0, duration: 1.4, ease: "back.out(1.6)"})
 
+const tl = gsap.timeline()
+tl.from('.nav > *', {y: -30}, '.3')
+.from('.home__image', {y: -200}, '0.9')
+.from('.home__name', {y: -200}, '1.3')
+.from('.home__data', {y: -120}, '1.8')
+.from('.home .swiper-button-prev, .home .swiper-button-next', {y: -120}, '2.1')
